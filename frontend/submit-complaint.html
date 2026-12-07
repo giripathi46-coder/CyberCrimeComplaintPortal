@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="api-base-url" content="">
+  <title>Submit Complaint | CyberShield Portal</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/shield-logo.svg">
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/dashboard.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="app-main">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="app-content">
+        <div class="page-header-bar">
+          <div>
+            <h2 style="margin:0;color:var(--navy-900);">Submit Cyber Crime Complaint</h2>
+            <p>Provide accurate incident details and attach digital evidence to expedite investigation.</p>
+          </div>
+          <a href="./my-complaints.html" class="btn btn-secondary">Back to My Complaints</a>
+        </div>
+
+        <section class="card">
+          <div id="submit-complaint-error" class="form-error" role="alert"></div>
+
+          <form id="submit-complaint-form" novalidate>
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label class="form-label" for="title">1. Complaint Title <span class="required-star">*</span></label>
+                <input type="text" id="title" name="title" class="form-control" placeholder="Brief summary of the cybercrime incident" required minlength="5" maxlength="200">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="category">2. Cyber Crime Category <span class="required-star">*</span></label>
+                <select id="category" name="category" class="form-control" required></select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="incident_date">4. Incident Date <span class="required-star">*</span></label>
+                <input type="date" id="incident_date" name="incident_date" class="form-control" required>
+              </div>
+
+              <div class="form-group full-width">
+                <label class="form-label" for="description">3. Detailed Description <span class="required-star">*</span></label>
+                <textarea id="description" name="description" class="form-control" rows="5" placeholder="Describe the sequence of events, platforms used, links received, and how the incident occurred..." required minlength="20"></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="location">5. Incident Location</label>
+                <input type="text" id="location" name="location" class="form-control" placeholder="City, State (e.g., Bengaluru, Karnataka)" maxlength="255">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="financial_loss">6. Financial Loss (INR)</label>
+                <input type="number" id="financial_loss" name="financial_loss" class="form-control" placeholder="0.00" step="0.01" min="0">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="transaction_id">7. Transaction ID / UTR Reference</label>
+                <input type="text" id="transaction_id" name="transaction_id" class="form-control" placeholder="Bank / UPI / Card reference number" maxlength="120">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="suspect_name">8. Suspect Name / Alias</label>
+                <input type="text" id="suspect_name" name="suspect_name" class="form-control" placeholder="Known name, handle, or impersonated entity" maxlength="120">
+              </div>
+
+              <div class="form-group full-width">
+                <label class="form-label" for="suspect_contact">9. Suspect Contact Information</label>
+                <input type="text" id="suspect_contact" name="suspect_contact" class="form-control" placeholder="Phone number, email, UPI ID, URL, or social profile link" maxlength="150">
+              </div>
+
+              <div class="form-group full-width">
+                <label class="form-label" for="evidence">10. Supporting Evidence (Screenshots, PDFs, Documents)</label>
+                <input type="file" id="evidence" name="evidence" class="form-control" multiple accept=".jpg,.jpeg,.png,.webp,.gif,.pdf,.txt,.csv,.doc,.docx">
+                <span class="form-hint">Optional. Up to 5 files (JPG, PNG, WEBP, GIF, PDF, TXT, CSV, DOC, DOCX), max 5 MB each.</span>
+                <div id="selected-files-list" class="evidence-list" style="margin-top:0.75rem;"></div>
+              </div>
+            </div>
+
+            <div style="margin-top:1.5rem;display:flex;justify-content:flex-end;gap:0.75rem;flex-wrap:wrap;">
+              <a href="./dashboard.html" class="btn btn-secondary">Cancel</a>
+              <button type="submit" id="submit-complaint-btn" class="btn btn-primary btn-lg">
+                <i data-lucide="send" style="width:17px;height:17px;"></i>
+                Submit Cybercrime Complaint
+              </button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="./js/config.js"></script>
+  <script src="./js/ui.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/citizen.js"></script>
+  <script>
+    window.CitizenPortal.initSubmitComplaint();
+  </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="api-base-url" content="">
+  <title>Citizen Registration | CyberShield Portal</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/shield-logo.svg">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="auth-page">
+  <header class="public-navbar">
+    <div class="container navbar-inner">
+      <a href="./index.html" class="brand">
+        <div class="brand-icon"><i data-lucide="shield-alert"></i></div>
+        <div class="brand-text">
+          <span class="brand-title">CyberShield Portal</span>
+          <span class="brand-subtitle">Cyber Crime Complaint Unit</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="./index.html" class="btn btn-outline-light btn-sm">Home</a>
+        <a href="./login.html" class="btn btn-cyan btn-sm">Sign In</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <section class="auth-card auth-card-wide">
+      <div class="auth-header">
+        <div class="auth-logo"><i data-lucide="user-plus"></i></div>
+        <h1>Citizen Registration</h1>
+        <p>Create your verified citizen account to file and track cybercrime complaints.</p>
+      </div>
+
+      <div id="register-error" class="form-error" role="alert"></div>
+
+      <form id="register-form" novalidate>
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label class="form-label" for="full_name">Full Name <span class="required-star">*</span></label>
+            <input type="text" id="full_name" name="full_name" class="form-control" placeholder="Enter your full legal name" required minlength="2" maxlength="120">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address <span class="required-star">*</span></label>
+            <input type="email" id="email" name="email" class="form-control" placeholder="you@example.com" required autocomplete="email">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="mobile">Mobile Number <span class="required-star">*</span></label>
+            <input type="tel" id="mobile" name="mobile" class="form-control" placeholder="+91 9876543210" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Password <span class="required-star">*</span></label>
+            <input type="password" id="password" name="password" class="form-control" placeholder="Min 8 chars (Aa1...)" required autocomplete="new-password">
+            <span class="form-hint">At least 8 characters with uppercase, lowercase, and a number.</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="confirm_password">Confirm Password <span class="required-star">*</span></label>
+            <input type="password" id="confirm_password" name="confirm_password" class="form-control" placeholder="Re-enter password" required autocomplete="new-password">
+          </div>
+        </div>
+
+        <button type="submit" id="register-submit-btn" class="btn btn-primary btn-block btn-lg" style="margin-top:1.25rem;">
+          Create Citizen Account
+        </button>
+      </form>
+
+      <p style="text-align:center;margin:1.35rem 0 0;font-size:0.88rem;color:var(--text-secondary);">
+        Already registered? <a href="./login.html" style="font-weight:600;">Sign in here</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="./js/config.js"></script>
+  <script src="./js/ui.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/auth.js"></script>
+  <script>
+    window.PortalUI.refreshIcons();
+    window.PortalAuth.initRegisterPage();
+  </script>
+</body>
+</html>

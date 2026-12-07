@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="api-base-url" content="">
+  <title>CyberShield Portal | National Cyber Crime Reporting &amp; Tracking</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/shield-logo.svg">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="gov-banner">
+    <div class="container gov-banner-inner">
+      <span class="gov-banner-tag"><span class="gov-dot"></span> Official Cyber Crime Incident Reporting &amp; Investigation Portal</span>
+      <span>24&times;7 National Cyber Helpline: <strong>1930</strong> &bull; Encrypted HTTPS / JWT Secured</span>
+    </div>
+  </div>
+
+  <header class="public-navbar">
+    <div class="container navbar-inner">
+      <a href="./index.html" class="brand">
+        <div class="brand-icon"><i data-lucide="shield-alert"></i></div>
+        <div class="brand-text">
+          <span class="brand-title">CyberShield Portal</span>
+          <span class="brand-subtitle">Cyber Crime Complaint &amp; Forensics Unit</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Capabilities</a>
+        <a href="#workflow">How It Works</a>
+        <a href="#categories">Crime Categories</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="./login.html" class="btn btn-outline-light btn-sm">Sign In</a>
+        <a href="./register.html" class="btn btn-cyan btn-sm">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <i data-lucide="lock" style="width:14px;height:14px;"></i>
+            <span>Secure Citizen &amp; Law Enforcement Platform</span>
+          </div>
+          <h1>Report Cybercrime Online. Track Every Investigation Milestone.</h1>
+          <p>
+            A unified digital reporting portal enabling citizens to file cybercrime complaints, upload tamper-hashed digital evidence, and collaborate directly with assigned Cyber Crime Officers.
+          </p>
+          <div class="hero-cta">
+            <a href="./register.html" class="btn btn-cyan btn-lg">
+              <i data-lucide="file-plus-2" style="width:18px;height:18px;"></i>
+              File a Cybercrime Complaint
+            </a>
+            <a href="./login.html" class="btn btn-outline-light btn-lg">
+              <i data-lucide="search" style="width:18px;height:18px;"></i>
+              Track Existing Complaint
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-card-title">Rapid Response &amp; Portal Guarantees</div>
+          <div class="helpline-row">
+            <div class="helpline-icon"><i data-lucide="phone-call" style="width:18px;height:18px;"></i></div>
+            <div>
+              <div style="font-weight:700;">Financial Fraud Freeze Desk (1930)</div>
+              <div style="font-size:0.84rem;color:#cbd5e1;">Report UPI, card, and bank fraud immediately with your transaction ID.</div>
+            </div>
+          </div>
+          <div class="helpline-row">
+            <div class="helpline-icon"><i data-lucide="fingerprint" style="width:18px;height:18px;"></i></div>
+            <div>
+              <div style="font-weight:700;">SHA-256 Evidence Verification</div>
+              <div style="font-size:0.84rem;color:#cbd5e1;">Every uploaded screenshot and PDF receives a cryptographic checksum.</div>
+            </div>
+          </div>
+          <div class="helpline-row">
+            <div class="helpline-icon"><i data-lucide="shield-check" style="width:18px;height:18px;"></i></div>
+            <div>
+              <div style="font-weight:700;">Role-Isolated Access Control</div>
+              <div style="font-size:0.84rem;color:#cbd5e1;">Strict citizen, officer, and administrator permissions protect case privacy.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Enterprise Cybersecurity Case Management</h2>
+          <p>Built for transparent reporting, rapid triage, and verifiable digital forensics workflows.</p>
+        </div>
+        <div class="cards-grid-3">
+          <article class="card feature-card">
+            <div class="feature-icon"><i data-lucide="hash"></i></div>
+            <h3>Instant Tracking IDs</h3>
+            <p>Each submission automatically generates a unique complaint reference (e.g., CC12345678) stored securely in MySQL.</p>
+          </article>
+          <article class="card feature-card">
+            <div class="feature-icon"><i data-lucide="upload-cloud"></i></div>
+            <h3>Protected Evidence Vault</h3>
+            <p>Upload transaction receipts, screenshots, and PDF statements with strict file-type checks and authorized-only downloads.</p>
+          </article>
+          <article class="card feature-card">
+            <div class="feature-icon"><i data-lucide="git-commit-horizontal"></i></div>
+            <h3>Live Chronological Timeline</h3>
+            <p>Monitor real-time status progressions from Submitted and Under Review through Investigation and Resolution.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="section" style="background:var(--bg-surface);border-top:1px solid var(--border-color);border-bottom:1px solid var(--border-color);">
+      <div class="container">
+        <div class="section-header">
+          <h2>How Investigation Works</h2>
+          <p>Every stage is logged with timestamps and official remarks for complete accountability.</p>
+        </div>
+        <div class="cards-grid-4">
+          <div class="card">
+            <div class="badge badge-submitted" style="margin-bottom:0.75rem;">1. Submitted</div>
+            <h3 style="margin:0 0 0.4rem;font-size:1rem;">Citizen Files Report</h3>
+            <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);">Provide incident details, suspect contacts, transaction ID, and supporting evidence.</p>
+          </div>
+          <div class="card">
+            <div class="badge badge-under-review" style="margin-bottom:0.75rem;">2. Under Review</div>
+            <h3 style="margin:0 0 0.4rem;font-size:1rem;">Officer Assignment</h3>
+            <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);">Administrators triage the complaint and assign a specialized Cyber Crime Officer.</p>
+          </div>
+          <div class="card">
+            <div class="badge badge-investigation" style="margin-bottom:0.75rem;">3. Investigation</div>
+            <h3 style="margin:0 0 0.4rem;font-size:1rem;">Forensic Action</h3>
+            <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);">Officers inspect evidence, coordinate bank/ISP traces, and publish case remarks.</p>
+          </div>
+          <div class="card">
+            <div class="badge badge-resolved" style="margin-bottom:0.75rem;">4. Resolved</div>
+            <h3 style="margin:0 0 0.4rem;font-size:1rem;">Case Closure</h3>
+            <p style="margin:0;font-size:0.88rem;color:var(--text-secondary);">Official resolution summary is recorded and visible in the citizen's timeline.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="categories" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Supported Cybercrime Categories</h2>
+          <p>File complaints across financial, identity, social media, and technical cyber offences.</p>
+        </div>
+        <div class="cards-grid-4" id="public-categories-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="public-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 CyberShield Portal &mdash; Cyber Crime Complaint &amp; Investigation Management System.</div>
+      <div>Role-Based Portal: <a href="./login.html" style="color:#67e8f9;">Citizen / Officer / Admin Sign In</a></div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="./js/config.js"></script>
+  <script>
+    (function () {
+      const grid = document.getElementById('public-categories-grid');
+      if (grid && window.PORTAL_CONFIG) {
+        grid.innerHTML = window.PORTAL_CONFIG.CATEGORIES.map(
+          (cat) => `
+            <div class="card" style="padding:1rem 1.15rem;display:flex;align-items:center;gap:0.65rem;">
+              <i data-lucide="shield" style="width:18px;height:18px;color:var(--blue-600);flex-shrink:0;"></i>
+              <span style="font-weight:600;font-size:0.9rem;color:var(--navy-900);">${cat}</span>
+            </div>`
+        ).join('');
+      }
+      if (window.lucide) window.lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>

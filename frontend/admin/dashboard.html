@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="api-base-url" content="">
+  <title>Admin Dashboard | CyberShield Portal</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/shield-logo.svg">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="app-main">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="app-content">
+        <div class="page-header-bar">
+          <div>
+            <h2 style="margin:0;color:var(--navy-900);">Command Center Overview</h2>
+            <p>Monitor national complaint volume, assign cybercrime officers, and track resolution metrics.</p>
+          </div>
+          <a href="./reports.html" class="btn btn-primary">
+            <i data-lucide="file-spreadsheet" style="width:17px;height:17px;"></i>
+            Generate Report
+          </a>
+        </div>
+
+        <section id="admin-stats" class="stats-grid">
+          <div class="card"><div class="loading-state" style="padding:1rem;"><div class="spinner"></div></div></div>
+        </section>
+
+        <section class="charts-grid">
+          <div class="chart-card">
+            <h3>Complaints by Category</h3>
+            <div id="chart-category"><div class="loading-state" style="padding:1rem;"><div class="spinner"></div></div></div>
+          </div>
+          <div class="chart-card">
+            <h3>Complaints by Status</h3>
+            <div id="chart-status"><div class="loading-state" style="padding:1rem;"><div class="spinner"></div></div></div>
+          </div>
+          <div class="chart-card" style="grid-column:1 / -1;">
+            <h3>Monthly Complaint Statistics</h3>
+            <div id="chart-monthly"><div class="loading-state" style="padding:1rem;"><div class="spinner"></div></div></div>
+          </div>
+        </section>
+
+        <section class="table-card">
+          <div class="table-card-header">
+            <h3>Recent Incoming Complaints</h3>
+            <a href="./complaints.html" class="btn btn-sm btn-secondary">View All Complaints</a>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Complaint ID</th>
+                  <th>Title</th>
+                  <th>Citizen</th>
+                  <th>Category</th>
+                  <th>Assigned Officer</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-recent-body">
+                <tr><td colspan="7"><div class="loading-state"><div class="spinner"></div></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    window.AdminPortal.initAdminDashboard();
+  </script>
+</body>
+</html>

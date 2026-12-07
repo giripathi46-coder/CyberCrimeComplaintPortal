@@ -1,0 +1,183 @@
+{
+  "info": {
+    "name": "Cyber Crime Complaint Portal API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Complete REST API collection for testing Authentication, Citizen Complaints, Evidence Upload, Admin Management, and Officer Investigation workflows."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "citizenToken", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "officerToken", "value": "" },
+    { "key": "complaintId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Auth - Register Citizen",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"full_name\": \"Priya Menon\",\n  \"email\": \"priya.menon@example.com\",\n  \"mobile\": \"+919876543211\",\n  \"password\": \"SecurePass123\",\n  \"confirm_password\": \"SecurePass123\"\n        }"
+        }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"citizen@cyberportal.gov\",\n  \"password\": \"Citizen@12345\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Profile",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{citizenToken}}" }],
+        "url": "{{baseUrl}}/auth/profile"
+      }
+    },
+    {
+      "name": "Complaints - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{citizenToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/complaints",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"UPI Phishing Fraud on Marketplace\",\n  \"category\": \"UPI Fraud\",\n  \"description\": \"Scammer sent a fraudulent collect request disguised as a buyer advance payment.\",\n  \"incident_date\": \"2026-11-25\",\n  \"location\": \"Bengaluru, Karnataka\",\n  \"financial_loss\": 15500,\n  \"transaction_id\": \"UTR998877665544\",\n  \"suspect_name\": \"Fake Buyer Account\",\n  \"suspect_contact\": \"+919000011111\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Complaints - List",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{citizenToken}}" }],
+        "url": "{{baseUrl}}/complaints?page=1&limit=10"
+      }
+    },
+    {
+      "name": "Complaints - Get By ID",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{citizenToken}}" }],
+        "url": "{{baseUrl}}/complaints/{{complaintId}}"
+      }
+    },
+    {
+      "name": "Complaints - Timeline Updates",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{citizenToken}}" }],
+        "url": "{{baseUrl}}/complaints/{{complaintId}}/updates"
+      }
+    },
+    {
+      "name": "Evidence - Upload",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{citizenToken}}" }],
+        "url": "{{baseUrl}}/complaints/{{complaintId}}/evidence",
+        "body": {
+          "mode": "formdata",
+          "formdata": [{ "key": "evidence", "type": "file", "src": "" }]
+        }
+      }
+    },
+    {
+      "name": "Evidence - List",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{citizenToken}}" }],
+        "url": "{{baseUrl}}/complaints/{{complaintId}}/evidence"
+      }
+    },
+    {
+      "name": "Admin - Dashboard",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+        "url": "{{baseUrl}}/admin/dashboard"
+      }
+    },
+    {
+      "name": "Admin - Assign Officer",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/admin/complaints/{{complaintId}}/assign",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"officer_id\": 1,\n  \"notes\": \"Assigned for financial trail analysis.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Admin - Update Complaint Status",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/admin/complaints/{{complaintId}}/status",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Under Review\",\n  \"remarks\": \"Case reviewed by admin triage team.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Officer - Dashboard",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{officerToken}}" }],
+        "url": "{{baseUrl}}/officer/dashboard"
+      }
+    },
+    {
+      "name": "Officer - Assigned Complaints",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{officerToken}}" }],
+        "url": "{{baseUrl}}/officer/complaints"
+      }
+    },
+    {
+      "name": "Officer - Update Investigation Status",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{officerToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/officer/complaints/{{complaintId}}/status",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Resolved\",\n  \"remarks\": \"Bank freeze completed and funds recovered.\"\n}"
+        }
+      }
+    }
+  ]
+}
