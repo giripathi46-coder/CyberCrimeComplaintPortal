@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="api-base-url" content="">
+  <title>Complaint Details | CyberShield Portal</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/shield-logo.svg">
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/dashboard.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="app-main">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="app-content">
+        <div style="margin-bottom:1rem;">
+          <a href="./my-complaints.html" class="btn btn-sm btn-secondary">
+            <i data-lucide="arrow-left" style="width:15px;height:15px;"></i>
+            Back to My Complaints
+          </a>
+        </div>
+
+        <div id="complaint-details-container">
+          <div class="card"><div class="loading-state"><div class="spinner"></div><span>Loading complaint dossier...</span></div></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="./js/config.js"></script>
+  <script src="./js/ui.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/auth.js"></script>
+  <script src="./js/citizen.js"></script>
+  <script>
+    window.CitizenPortal.initCitizenComplaintDetails();
+  </script>
+</body>
+</html>

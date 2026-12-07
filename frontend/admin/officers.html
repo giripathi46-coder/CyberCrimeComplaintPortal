@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="api-base-url" content="">
+  <title>Manage Officers | Admin Console</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/shield-logo.svg">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="app-main">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="app-content">
+        <div class="page-header-bar">
+          <div>
+            <h2 style="margin:0;color:var(--navy-900);">Cyber Crime Officers</h2>
+            <p>Onboard investigation officers, track active caseloads, and manage availability.</p>
+          </div>
+        </div>
+
+        <section class="card" style="margin-bottom:1.5rem;">
+          <h3 style="margin-top:0;color:var(--navy-900);">Register New Cyber Crime Officer</h3>
+          <div id="create-officer-error" class="form-error" role="alert"></div>
+          <form id="create-officer-form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="off_full_name">Full Name <span class="required-star">*</span></label>
+                <input type="text" id="off_full_name" name="full_name" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="off_email">Official Email <span class="required-star">*</span></label>
+                <input type="email" id="off_email" name="email" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="off_mobile">Mobile Number <span class="required-star">*</span></label>
+                <input type="tel" id="off_mobile" name="mobile" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="off_password">Initial Password <span class="required-star">*</span></label>
+                <input type="password" id="off_password" name="password" class="form-control" placeholder="Min 8 chars (Aa1...)" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="off_badge">Badge Number (Optional)</label>
+                <input type="text" id="off_badge" name="badge_number" class="form-control" placeholder="Auto-generated if blank">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="off_department">Department</label>
+                <input type="text" id="off_department" name="department" class="form-control" value="Cyber Crime Investigation Unit">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="off_designation">Designation</label>
+                <input type="text" id="off_designation" name="designation" class="form-control" value="Cyber Crime Officer">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="off_specialization">Specialization</label>
+                <input type="text" id="off_specialization" name="specialization" class="form-control" placeholder="e.g., Financial Fraud, Forensics">
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label" for="off_jurisdiction">Jurisdiction</label>
+                <input type="text" id="off_jurisdiction" name="jurisdiction" class="form-control" placeholder="e.g., Central Zone">
+              </div>
+            </div>
+            <div style="margin-top:1rem;">
+              <button type="submit" id="create-officer-btn" class="btn btn-primary">Create Officer Account</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="table-card">
+          <div class="table-card-header">
+            <h3>Active Officer Roster</h3>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Badge</th>
+                  <th>Officer</th>
+                  <th>Department &amp; Role</th>
+                  <th>Specialization</th>
+                  <th>Caseload</th>
+                  <th>Status</th>
+                  <th>Update Status</th>
+                </tr>
+              </thead>
+              <tbody id="officers-table-body">
+                <tr><td colspan="7"><div class="loading-state"><div class="spinner"></div></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    window.AdminPortal.initAdminOfficers();
+  </script>
+</body>
+</html>
