@@ -3,6 +3,18 @@ const fs = require('fs');
 const path = require('path');
 const mysql = require('mysql2/promise');
 
+function resolveSchemaPath() {
+  const candidates = [
+    path.resolve(__dirname, '..', 'database', 'schema.sql'),
+    path.resolve(__dirname, '..', '..', 'database', 'schema.sql'),
+  ];
+  const found = candidates.find((p) => fs.existsSync(p));
+  if (!found) {
+    throw new Error(`Could not locate schema.sql in: ${candidates.join(', ')}`);
+  }
+  return found;
+}
+
 function getDbConfig() {
   const connectionUrl = process.env.MYSQL_URL || process.env.DATABASE_URL;
   const ssl = process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : undefined;
@@ -32,7 +44,7 @@ function getDbConfig() {
 }
 
 async function initDatabase() {
-  const schemaPath = path.resolve(__dirname, '..', '..', 'database', 'schema.sql');
+  const schemaPath = resolveSchemaPath();
   let sql = fs.readFileSync(schemaPath, 'utf8');
 
   const config = getDbConfig();
@@ -45,7 +57,6 @@ async function initDatabase() {
       .replace(/CREATE DATABASE IF NOT EXISTS\s+cyber_crime_portal[\s\S]*?;/i, '')
       .replace(/USE\s+cyber_crime_portal\s*;/i, '');
   } else {
-    // Local MySQL: connect without database first so CREATE DATABASE succeeds on fresh installs
     const { database, ...serverConfig } = config;
     const bootstrapConn = await mysql.createConnection(serverConfig);
     try {
